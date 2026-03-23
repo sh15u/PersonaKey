@@ -1,0 +1,211 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8"/>
+  <title>{{ title or "PersonaKey" }}</title>
+<style>
+  :root{
+    --bg:#f6f7fb;
+    --card:#ffffff;
+    --text:#111827;
+    --muted:#6b7280;
+    --border:#e5e7eb;
+    --brand:#4f46e5;
+    --brand2:#4338ca;
+    --danger:#b00020;
+    --shadow: 0 8px 25px rgba(17,24,39,0.08);
+  }
+  body{
+    margin:0;
+    background:var(--bg);
+    color:var(--text);
+    font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+  }
+  .container{
+    max-width: 980px;
+    margin: 0 auto;
+    padding: 28px 18px 60px;
+  }
+  header{
+    background:var(--card);
+    border-bottom:1px solid var(--border);
+  }
+  nav{
+    display:flex;
+    gap:14px;
+    align-items:center;
+    padding:14px 0;
+    flex-wrap:wrap;
+  }
+  nav a{
+    color:var(--brand);
+    text-decoration:none;
+    font-weight:600;
+    padding:8px 10px;
+    border-radius:10px;
+  }
+  nav a:hover{
+    background:rgba(79,70,229,0.08);
+  }
+  .nav-main{
+    display:flex;
+    gap:10px;
+    flex-wrap:wrap;
+    align-items:center;
+  }
+  .nav-row{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    gap:12px;
+    flex-wrap:wrap;
+  }
+  .dev-menu{
+    position:relative;
+  }
+  .dev-toggle{
+    background:transparent;
+    color:var(--brand);
+    border:1px solid var(--border);
+    padding:8px 10px;
+    border-radius:10px;
+    font-weight:600;
+    margin-top:0;
+  }
+  .dev-toggle:hover{
+    background:rgba(79,70,229,0.08);
+  }
+  .dev-dropdown{
+    position:absolute;
+    right:0;
+    top:calc(100% + 8px);
+    min-width:180px;
+    background:var(--card);
+    border:1px solid var(--border);
+    border-radius:14px;
+    box-shadow:var(--shadow);
+    padding:8px;
+    display:none;
+    z-index:20;
+  }
+  .dev-menu[open] .dev-dropdown{
+    display:block;
+  }
+  .dev-dropdown a{
+    display:block;
+    color:var(--brand);
+    text-decoration:none;
+    font-weight:600;
+    padding:8px 10px;
+    border-radius:10px;
+  }
+  .dev-dropdown a:hover{
+    background:rgba(79,70,229,0.08);
+  }
+  h1{ font-size:40px; margin: 16px 0 12px; letter-spacing:-0.02em; }
+  h2{ font-size:22px; margin: 22px 0 12px; }
+  h3{ font-size:18px; margin: 16px 0 10px; }
+  p{ color:var(--muted); line-height:1.5; }
+  .card{
+    background:var(--card);
+    border:1px solid var(--border);
+    border-radius:16px;
+    padding:16px;
+    margin:14px 0;
+    box-shadow:var(--shadow);
+  }
+  label{ display:block; margin-top: 12px; font-weight:600; color:var(--text); }
+  input, textarea, select{
+    width:100%;
+    margin-top:6px;
+    padding:10px 12px;
+    border:1px solid var(--border);
+    border-radius:12px;
+    font-size:14px;
+    background:#fff;
+  }
+  button{
+    margin-top:14px;
+    background:var(--brand);
+    color:white;
+    border:none;
+    padding:10px 14px;
+    border-radius:12px;
+    font-weight:700;
+    cursor:pointer;
+  }
+  button:hover{ background:var(--brand2); }
+  .error{
+    color:var(--danger);
+    font-weight:700;
+    background:rgba(176,0,32,0.08);
+    padding:10px 12px;
+    border:1px solid rgba(176,0,32,0.25);
+    border-radius:12px;
+  }
+  code{
+    background:#eef2ff;
+    padding:2px 6px;
+    border-radius:8px;
+    border:1px solid #e0e7ff;
+    color:#3730a3;
+  }
+  .row{
+    display:grid;
+    grid-template-columns: 1fr 1fr;
+    gap:14px;
+  }
+  @media (max-width: 720px){
+    .row{ grid-template-columns: 1fr; }
+    h1{ font-size:32px; }
+    .nav-row{
+      align-items:flex-start;
+    }
+    .dev-dropdown{
+      right:auto;
+      left:0;
+    }
+  }
+</style>
+</head>
+<body>
+  <header>
+    <div class="container">
+    <h2 style="margin:0; font-weight:800; letter-spacing:-0.02em;">PersonaKey</h2>
+<nav>
+  <div class="nav-row">
+  {% if logged_in %}
+  <div class="nav-main">
+      <a href="/ui">Dashboard</a>
+      <a href="/ui/profile">Profile</a>
+      <a href="/ui/identities/new">Create Identity</a>
+      <a href="/ui/shares">Shares</a>
+      <a href="/ui/audit">Audit Log</a>
+      <a href="/ui/logout">Logout</a>
+  </div>
+{% else %}
+  <div class="nav-main">
+    <a href="/ui/home">PersonaKey</a>
+    <a href="/ui/login">Login</a>
+    <a href="/ui/register">Register</a>
+  </div>
+{% endif %}
+    {% if logged_in %}
+    <details class="dev-menu">
+      <summary class="dev-toggle">Dev mode</summary>
+      <div class="dev-dropdown" aria-label="Dev mode links">
+        <a href="/ui/playground">Playground</a>
+        <a href="/docs">API docs</a>
+      </div>
+    </details>
+    {% endif %}
+  </div>
+</nav>
+    </div>
+  </header>
+
+  <div class="container">
+    {% block content %}{% endblock %}
+  </div>
+</body>
+</html>

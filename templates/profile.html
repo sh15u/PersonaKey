@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Profile</h1>
+
+<div class="card">
+  <h3>Account</h3>
+  <p><strong>Email:</strong> {{ user.email }}</p>
+  <p><strong>Display name:</strong> {{ user.display_name if user.display_name else "(not set)" }}</p>
+  <p><strong>Created at:</strong> {{ user.created_at }}</p>
+  <p><strong>Last login:</strong> {{ last_login if last_login else "(not available)" }}</p>
+
+<div style="margin-top:16px;">
+  <a href="/ui/export"><button type="button">Download my data (JSON)</button></a>
+  <a href="/ui/delete"><button type="button" style="background:#b00020;">Delete my account</button></a>
+</div>
+
+  <p style="margin-top:12px;">
+    <p class="muted">
+    PersonaKey includes export/deletion controls to support privacy rights (GDPR style data access/erasure)
+    </p>   
+  </p>
+</div>
+{% endblock %}

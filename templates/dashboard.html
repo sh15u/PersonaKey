@@ -1,0 +1,53 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Dashboard</h1>
+<p>Signed in as <strong>{{ user.email }}</strong></p>
+
+<div class="row">
+  <div class="card">
+    <h3>Identities</h3>
+    <p style="font-size:32px; color: var(--text); margin:0;"><strong>{{ stats.identities }}</strong></p>
+    <p class="muted">Total identity profiles</p>
+    <a href="/ui/identities/new"><button type="button">Create identity</button></a>
+  </div>
+  <div class="card">
+    <h3>Shares</h3>
+    <p style="font-size:32px; color: var(--text); margin:0;"><strong>{{ stats.shares }}</strong></p>
+    <p class="muted">Share tokens created</p>
+    <a href="/ui/shares"><button type="button">Manage shares</button></a>
+  </div>
+  <div class="card">
+    <h3>Audit events</h3>
+    <p style="font-size:32px; color: var(--text); margin:0;"><strong>{{ stats.audit_events }}</strong></p>
+    <p class="muted">Recent activity recorded</p>
+    <a href="/ui/audit"><button type="button">View audit log</button></a>
+  </div>
+</div>
+
+<h2>Your identity profiles</h2>
+{% if not items %}
+  <div class="card">
+    <p>No identities yet. Create one to begin.</p>
+  </div>
+{% else %}
+  {% for it in items %}
+    <div class="card">
+      {% set label = it.profile.get('label') if it.profile else None %}
+      <h3 style="margin-bottom:6px;">{{ label if label else ("Identity #" ~ it.id) }}</h3>
+
+      <p>
+        Contexts:
+        {% for k in it.contexts.keys() %}
+          <code>{{ k }}</code>
+        {% endfor %}
+      </p>
+
+      <div style="margin-top:10px;">
+        <a href="/ui/identities/{{ it.id }}"><button type="button">View</button></a>
+        <a href="/ui/identities/{{ it.id }}/edit"><button type="button" style="background:#111827;">Edit</button></a>
+        <a href="/ui/identities/{{ it.id }}/share"><button type="button" style="background:#065f46;">Share</button></a>
+      </div>
+    </div>
+  {% endfor %}
+{% endif %}
+{% endblock %}

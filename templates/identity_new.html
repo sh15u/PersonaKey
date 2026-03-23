@@ -1,0 +1,85 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Create Identity</h1>
+
+{% if error %}
+  <p class="error">{{ error }}</p>
+{% endif %}
+
+<div class="card">
+  <form method="post" action="/ui/identities/new">
+    <h3>Contexts</h3>
+    <p>The names represent how you want to be addressed in different situations :)</p>
+
+    <label>Legal
+      <input type="text" name="legal" placeholder="Jane Middle Doe" />
+    </label>
+
+    <label>Professional
+      <input type="text" name="professional" placeholder="Jane Doe" />
+    </label>
+
+    <label>Casual
+      <input type="text" name="casual" placeholder="Jane" />
+    </label>
+
+    <h3>Optional locale variants</h3>
+    <p>API supports any locale code via <code>i18n</code> map.</p>
+
+    <label>Locale
+    <select name="locale_code_select">
+    <option value="ja-JP" selected>ja-JP</option>
+    <option value="en-US">en-US</option>
+    <option value="en-GB">en-GB</option>
+    <option value="ko-KR">ko-KR</option>
+    <option value="zh-CN">zh-CN</option>
+    <option value="fr-FR">fr-FR</option>
+    <option value="de-DE">de-DE</option>
+    </select>
+    </label>
+
+    <label>or type a custom locale code (optional)
+    <input type="text" name="locale_code_custom" placeholder="eg. pt-BR" />
+    </label>
+
+    <label>Professional (locale)
+      <input type="text" name="loc_professional" placeholder="田中 太郎" />
+    </label>
+
+    <label>Casual (locale)
+      <input type="text" name="loc_casual" placeholder="太郎" />
+    </label>
+
+    <h3>Profile (optional)</h3>
+    <p>Further identity details.</p>
+
+    <label>Identity label
+    <input type="text" name="label" placeholder="Work profile, Personal, HR, etc..." />
+    </label>
+
+    <label>Pronouns
+      <input type="text" name="pronouns" placeholder="she/her, he/him, they/them, etc..." />
+    </label>
+
+    <label>Public bio
+      <textarea name="public_bio" rows="3" placeholder="Short public description..."></textarea>
+    </label>
+
+    <label>Website
+      <input type="url" name="website" placeholder="https://example.com" />
+    </label>
+
+    <label>Avatar URL
+      <input type="url" name="avatar_url" placeholder="https://example.com/avatar.png" />
+    </label>
+
+    <label>
+      Mark identity as public - demo flag(main access control still ownership)
+      <input type="checkbox" name="is_public" />
+    </label>
+
+    <button type="submit">Create identity</button>
+  </form>
+</div>
+
+{% endblock %}

@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Create share link (Identity #{{ ident.id }})</h1>
+
+<p>Creating a consent share token for exactly one context</p>
+
+{% if error %}
+  <p class="error">{{ error }}</p>
+{% endif %}
+
+{% if share_link %}
+  <div class="card">
+    <p><strong>Share link created:</strong></p>
+    <p><code>{{ share_link }}</code></p>
+    <p><a href="{{ share_link }}">Open share page</a></p>
+  </div>
+{% endif %}
+
+<div class="card">
+  <form method="post" action="/ui/identities/{{ ident.id }}/share">
+    <label>Context to share
+      <select name="context">
+        {% for k in ident.contexts.keys() %}
+          <option value="{{ k }}">{{ k }}</option>
+        {% endfor %}
+      </select>
+    </label>
+
+    <label>Expires in hours
+      <input type="number" name="expires_in_hours" value="24" min="1" max="168" />
+    </label>
+
+    <button type="submit">Create share token</button>
+  </form>
+</div>
+
+<p><a href="/ui/identities/{{ ident.id }}">Back to identity</a></p>
+
+{% endblock %}

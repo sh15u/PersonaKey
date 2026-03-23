@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Delete account</h1>
+
+<div class="card">
+  <p>This will <strong>soft-delete</strong> your account and identity records and revoke active share links.</p>
+  <p>Audit logs may be retained for accountability.</p>
+
+  {% if error %}
+    <p class="error">{{ error }}</p>
+  {% endif %}
+
+  <form method="post" action="/ui/delete">
+    <label>Type <strong>DELETE</strong> to confirm
+      <input type="text" name="confirm" placeholder="DELETE" required />
+    </label>
+    <button type="submit" style="background:#b00020;">Confirm delete</button>
+  </form>
+</div>
+
+<p><a href="/ui/profile">Back to profile</a></p>
+{% endblock %}

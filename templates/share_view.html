@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Shared identity view</h1>
+
+{% if error %}
+  <p class="error">{{ error }}</p>
+{% else %}
+  <div class="card">
+    <p><strong>Context:</strong> {{ context }}</p>
+    <p><strong>Shared value:</strong> {{ value }}</p>
+  </div>
+{% endif %}
+
+{% endblock %}

@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Register</h1>
+
+{% if error %}
+  <p class="error">{{ error }}</p>
+{% endif %}
+
+<div class="card">
+  <form method="post" action="/ui/register">
+    <label>Display name (optional)
+      <input type="text" name="display_name" />
+    </label>
+
+    <label>Email
+      <input type="email" name="email" required />
+    </label>
+
+    <label>Password (min 8 chars)
+      <input type="password" name="password" minlength="8" required />
+    </label>
+
+    <button type="submit">Create account</button>
+  </form>
+</div>
+
+<p>Already registered? <a href="/ui/login">Login</a>.</p>
+{% endblock %}

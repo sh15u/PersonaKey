@@ -1,0 +1,9 @@
+fastapi
+uvicorn
+PyJWT
+pydantic
+jinja2
+python-multipart
+pytest
+httpx
+itsdangerous

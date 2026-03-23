@@ -1,0 +1,109 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>API playground</h1>
+<p>For stimulate how a client app would request a preferred name from PersonaKey</p>
+
+{% if error %}
+  <p class="error">{{ error }}</p>
+{% endif %}
+
+{% if result %}
+  <div class="card">
+    <h3>Result</h3>
+    <p><strong>Identity ID:</strong> {{ result.identity_id }}</p>
+    <p><strong>Context:</strong> <code>{{ result.context }}</code></p>
+    <p><strong>Preferred name:</strong> {{ result.preferred_name }}</p>
+    <p><strong>Locale used:</strong> {{ result.locale_used or "default" }}</p>
+    <p class="muted">Only returns minimal data needed for display for data minimization</p>
+  </div>
+{% endif %}
+
+{% if share_link %}
+  <div class="card">
+    <h3>Share link created</h3>
+    <p><code>{{ share_link }}</code></p>
+    <p><a href="{{ share_link }}">Open share page</a></p>
+    <p class="muted">Share links expose only one context value and can expire (consent-based sharing).</p>
+  </div>
+{% endif %}
+
+<div class="card">
+  <h3>Request preferred name</h3>
+  <form method="post" action="/ui/playground">
+    <input type="hidden" name="action" value="preview" />
+
+    <label>Identity
+      <select name="identity_id">
+        {% for it in items %}
+          {% set label = it.profile.get('label') if it.profile else None %}
+          <option value="{{ it.id }}">{{ (label if label else ("Identity #" ~ it.id)) }}</option>
+        {% endfor %}
+      </select>
+    </label>
+
+    <label>Context
+      <select name="context">
+        {% for c in contexts %}
+          <option value="{{ c }}">{{ c }}</option>
+        {% endfor %}
+      </select>
+    </label>
+
+    <div class="row">
+      <div>
+        <label>Locale
+          <select name="locale_select">
+            <option value="">(none)</option>
+            {% for loc in common_locales %}
+              <option value="{{ loc }}">{{ loc }}</option>
+            {% endfor %}
+          </select>
+        </label>
+      </div>
+      <div>
+        <label>Custom locale (optional)
+          <input type="text" name="locale_custom" placeholder="eg. pt-BR" />
+        </label>
+      </div>
+    </div>
+
+    <button type="submit">Request preferred name</button>
+  </form>
+</div>
+
+<div class="card">
+  <h3>Create consent share link</h3>
+  <form method="post" action="/ui/playground">
+    <input type="hidden" name="action" value="share" />
+
+    <label>Identity
+      <select name="identity_id">
+        {% for it in items %}
+          {% set label = it.profile.get('label') if it.profile else None %}
+          <option value="{{ it.id }}">{{ (label if label else ("Identity #" ~ it.id)) }}</option>
+        {% endfor %}
+      </select>
+    </label>
+
+    <label>Context to share
+      <select name="context">
+        {% for c in contexts %}
+          <option value="{{ c }}">{{ c }}</option>
+        {% endfor %}
+      </select>
+    </label>
+
+    <label>Expires in hours
+      <input type="number" name="expires_in_hours" value="24" min="1" max="168" />
+    </label>
+
+    <button type="submit" style="background:#065f46;">Create share link</button>
+  </form>
+</div>
+
+<div class="card">
+  <h3>Dev tools</h3>
+  <p>Swagger/OpenAPI for raw API calls/schema examples:</p>
+  <p><a href="/docs">Open API docs (/docs)</a></p>
+</div>
+{% endblock %}

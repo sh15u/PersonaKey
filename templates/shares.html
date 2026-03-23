@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Share management</h1>
+<p>Below are your most recent share tokens</p>
+
+{% if not shares %}
+  <div class="card"><p>No shares created yet.</p></div>
+{% else %}
+  {% for s in shares %}
+    <div class="card">
+      <p><strong>Context:</strong> <code>{{ s.context }}</code></p>
+      <p><strong>Identity ID:</strong> {{ s.identity_id }}</p>
+      <p><strong>Created:</strong> {{ s.created_at }}</p>
+      <p><strong>Expires:</strong> {{ s.expires_at if s.expires_at else "never" }}</p>
+      <p><strong>Status:</strong> {{ "revoked" if s.revoked else "active" }}</p>
+
+      <p>
+        <strong>Share URL (UI):</strong> <code>/ui/share/{{ s.token }}</code><br/>
+        <strong>Share URL (API):</strong> <code>/share/{{ s.token }}</code>
+      </p>
+
+      {% if not s.revoked %}
+        <form method="post" action="/ui/shares/{{ s.token }}/revoke">
+          <button type="submit" style="background:#b00020;">Revoke</button>
+        </form>
+      {% endif %}
+    </div>
+  {% endfor %}
+{% endif %}
+{% endblock %}

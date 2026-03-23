@@ -1,0 +1,86 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Identity #{{ ident.id }}</h1>
+
+<div class="card">
+  <h3>Contexts</h3>
+  <ul>
+    {% for k, v in ident.contexts.items() %}
+      <li><strong>{{ k }}</strong>: {{ v }}</li>
+    {% endfor %}
+  </ul>
+
+<h3>Locale variants (i18n)</h3>
+{% if ident.i18n %}
+  {% for locale, mapping in ident.i18n.items() %}
+    <div class="card">
+      <p><strong>{{ locale }}</strong></p>
+      <ul>
+        {% for ctx, val in mapping.items() %}
+          <li><strong>{{ ctx }}</strong>: {{ val }}</li>
+        {% endfor %}
+      </ul>
+    </div>
+  {% endfor %}
+{% else %}
+  <p>No locale variants saved.</p>
+{% endif %}
+
+  <h3>Profile</h3>
+  {% if ident.profile %}
+    <ul>
+      {% for k, v in ident.profile.items() %}
+        <li><strong>{{ k }}</strong>: {{ v }}</li>
+      {% endfor %}
+    </ul>
+  {% else %}
+    <p>No profile fields saved.</p>
+  {% endif %}
+
+  <p style="margin-top: 1rem;">
+    <a href="/ui/identities/{{ ident.id }}/edit">Edit identity</a> |
+    <a href="/ui/identities/{{ ident.id }}/share">Create share link</a>
+  </p>
+
+  {% if recent_share_link %}
+  <div class="card">
+    <p><strong>Recent share created:</strong> <code>{{ recent_share_link }}</code></p>
+    <p><a href="{{ recent_share_link }}">Open share page</a></p>
+  </div>
+{% endif %}
+</div>
+
+<div class="card">
+  <h3>Preview preferred name output</h3>
+  <p>Same logic as the API, just through the logged in UI session</p>
+
+  {% if preview_error %}
+    <p class="error">{{ preview_error }}</p>
+  {% endif %}
+
+  {% if preview_result %}
+    <div class="card">
+      <p><strong>Context:</strong> {{ preview_result.context }}</p>
+      <p><strong>Preferred name:</strong> {{ preview_result.preferred_name }}</p>
+      <p><strong>Locale used:</strong> {{ preview_result.locale_used or "default" }}</p>
+    </div>
+  {% endif %}
+
+  <form method="post" action="/ui/identities/{{ ident.id }}/preview">
+    <label>Context
+      <select name="context">
+        {% for k in ident.contexts.keys() %}
+          <option value="{{ k }}">{{ k }}</option>
+        {% endfor %}
+      </select>
+    </label>
+
+    <label>Locale language (eg. ja-JP)
+      <input type="text" name="lang" placeholder="ja-JP" />
+    </label>
+
+    <button type="submit">Preview</button>
+  </form>
+</div>
+
+{% endblock %}

@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Login</h1>
+
+{% if error %}
+  <p class="error">{{ error }}</p>
+{% endif %}
+
+<div class="card">
+  <form method="post" action="/ui/login">
+    <label>Email
+      <input type="email" name="email" required />
+    </label>
+
+    <label>Password
+      <input type="password" name="password" required />
+    </label>
+
+    <button type="submit">Login</button>
+  </form>
+</div>
+
+<p>Don’t have an account? <a href="/ui/register">Register here</a>.</p>
+{% endblock %}

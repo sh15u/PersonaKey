@@ -1,0 +1,86 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Edit Identity #{{ ident.id }}</h1>
+
+{% if error %}
+  <p class="error">{{ error }}</p>
+{% endif %}
+
+<div class="card">
+  <form method="post" action="/ui/identities/{{ ident.id }}/edit">
+
+    <h3>Contexts</h3>
+    <label>Legal
+      <input type="text" name="legal" value="{{ ident.contexts.get('legal','') }}" />
+    </label>
+
+    <label>Professional
+      <input type="text" name="professional" value="{{ ident.contexts.get('professional','') }}" />
+    </label>
+
+    <label>Casual
+      <input type="text" name="casual" value="{{ ident.contexts.get('casual','') }}" />
+    </label>
+
+    <h3>Locale variants (i18n)</h3>
+    <p>Supports any locale.</p>
+
+    {% set first_locale = (ident.i18n.keys() | list)[0] if ident.i18n else "ja-JP" %}
+
+    <label>Locale (suggestion)
+    <select name="locale_code_select">
+    {% for opt in ["ja-JP","en-US","en-GB","ko-KR","zh-CN","fr-FR","de-DE"] %}
+        <option value="{{ opt }}" {% if opt == first_locale %}selected{% endif %}>{{ opt }}</option>
+    {% endfor %}
+    </select>
+    </label>
+
+<label>or type a custom locale code (optional)
+  <input type="text" name="locale_code_custom" value="{{ first_locale }}" />
+</label>
+
+    <label>Professional (locale)
+      <input type="text" name="loc_professional"
+             value="{{ ident.i18n[first_locale].get('professional','') if ident.i18n and first_locale in ident.i18n else '' }}" />
+    </label>
+
+    <label>Casual (locale)
+      <input type="text" name="loc_casual"
+             value="{{ ident.i18n[first_locale].get('casual','') if ident.i18n and first_locale in ident.i18n else '' }}" />
+    </label>
+
+    <h3>Profile (optional)</h3>
+    {% set prof = ident.profile or {} %}
+
+    <label>Identity label
+    <input type="text" name="label" value="{{ prof.get('label','') }}" />
+    </label>
+
+    <label>Pronouns
+      <input type="text" name="pronouns" value="{{ prof.get('pronouns','') }}" />
+    </label>
+
+    <label>Public bio
+      <textarea name="public_bio" rows="3">{{ prof.get('public_bio','') }}</textarea>
+    </label>
+
+    <label>Website
+      <input type="url" name="website" value="{{ prof.get('website','') }}" />
+    </label>
+
+    <label>Avatar URL
+      <input type="url" name="avatar_url" value="{{ prof.get('avatar_url','') }}" />
+    </label>
+
+    <label>
+      <input type="checkbox" name="is_public" {% if ident.is_public %}checked{% endif %} />
+      Mark identity as public (demo flag; access control is still ownership)
+    </label>
+
+    <button type="submit">Save changes</button>
+  </form>
+</div>
+
+<p><a href="/ui/identities/{{ ident.id }}">Back to identity</a></p>
+
+{% endblock %}
