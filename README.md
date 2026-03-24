@@ -1,4 +1,5 @@
 # PersonaKey: Context Aware Identity & Profile Management REST API (CM3035 Template 7.1)
+# (Final report: 9,693 words)
 
 This API provides a secure REST API that lets users store multiple names in different contexts such as legal / professional / casual and retrieve the preferred name for a requested context. It also supports locale variants (i18n) using standard HTTP mechanisms, Accept-Language and includes a web UI to show multiple use cases.
 
